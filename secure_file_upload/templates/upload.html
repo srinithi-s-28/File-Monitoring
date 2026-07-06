@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure File Upload System</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .container { background: #f5f5f5; padding: 30px; border-radius: 10px; }
+        .upload-area { border: 2px dashed #ccc; padding: 40px; text-align: center; margin: 20px 0; }
+        .upload-area:hover { border-color: #007bff; }
+        .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        .btn:hover { background: #0056b3; }
+        .alert { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .alert-info { background: #d1ecf1; color: #0c5460; }
+        .nav { margin-bottom: 20px; }
+        .nav a { margin-right: 15px; text-decoration: none; color: #007bff; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ Secure File Upload & Malware Detection</h1>
+        
+        <div class="nav">
+            <a href="/">Upload</a>
+            <a href="/logs">View Logs</a>
+        </div>
+
+        <div class="alert alert-info">
+            <strong>Security Features:</strong>
+            <ul>
+                <li>SHA-256 hash comparison with malware database</li>
+                <li>Signature-based malware detection</li>
+                <li>File type validation</li>
+                <li>Automatic quarantine of malicious files</li>
+            </ul>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-warning">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="/upload" enctype="multipart/form-data">
+            <div class="upload-area">
+                <h3>Select File to Upload</h3>
+                <input type="file" name="file" required>
+                <br><br>
+                <button type="submit" class="btn">Upload & Scan</button>
+            </div>
+        </form>
+
+        <div class="alert alert-info">
+            <strong>Allowed file types:</strong> txt, pdf, png, jpg, jpeg, gif, doc, docx, zip<br>
+            <strong>Maximum file size:</strong> 16MB
+        </div>
+    </div>
+</body>
+</html>

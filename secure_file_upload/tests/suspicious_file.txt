@@ -1,0 +1,5 @@
+This file contains suspicious content for testing.
+
+<script>alert('This is suspicious JavaScript code')</script>
+
+This should be detected by signature scanning.

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Logs</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .container { background: #f5f5f5; padding: 30px; border-radius: 10px; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th, td { padding: 10px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #007bff; color: white; }
+        .safe { color: #28a745; font-weight: bold; }
+        .malware { color: #dc3545; font-weight: bold; }
+        .btn { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; text-decoration: none; }
+        .hash { font-family: monospace; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Scan Logs</h1>
+        
+        <div style="margin-bottom: 20px;">
+            <a href="/" class="btn">Back to Upload</a>
+        </div>
+
+        {% if logs %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Filename</th>
+                    <th>Timestamp</th>
+                    <th>Result</th>
+                    <th>File Size</th>
+                    <th>IP Address</th>
+                    <th>Hash (First 16 chars)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for log in logs %}
+                <tr>
+                    <td>{{ log[0] }}</td>
+                    <td>{{ log[1] }}</td>
+                    <td>{{ log[2] }}</td>
+                    <td class="{% if log[3] == 'SAFE' %}safe{% else %}malware{% endif %}">
+                        {{ log[3] }}
+                    </td>
+                    <td>{{ log[5] }} bytes</td>
+                    <td>{{ log[6] }}</td>
+                    <td class="hash">{{ log[3][:16] }}...</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No scan logs available.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

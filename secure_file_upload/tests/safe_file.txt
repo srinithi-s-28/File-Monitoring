@@ -1,0 +1,5 @@
+This is a safe test file.
+It contains no malicious content.
+You can use this file to test the upload system.
+
+File created for testing purposes.
